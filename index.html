@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAN TECH Solutions — Telecom OSS/BSS, Agentic AI & Intelligent Automation</title>
+<meta name="description" content="TAN TECH Solutions delivers Agentic AI, intelligent automation and OSS/BSS transformation for Tier-1 telecom operators. Pune, India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070B14;
+    --surface:#0F1729;
+    --surface-2:#141F38;
+    --surface-3:#182644;
+    --line:#22304F;
+    --line-soft:#1A2540;
+    --text:#EAF0FA;
+    --text-mute:#93A1C0;
+    --text-dim:#5E6D8E;
+    --cyan:#38C7F0;
+    --cyan-dim:#1C5B72;
+    --amber:#FF9A44;
+    --amber-dim:#7A4A1E;
+    --green:#49D68C;
+    --radius:14px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  body{
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(56,199,240,0.08), transparent 40%),
+      radial-gradient(circle at 85% 8%, rgba(255,154,68,0.06), transparent 35%);
+  }
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-0.01em;}
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  ::selection{background:var(--cyan);color:#04101a;}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    *{animation-duration:0.001s !important;}
+  }
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(7,11,20,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .navbar{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-text{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:25px;letter-spacing:-0.01em;color:var(--text);}
+  .brand-text span{color:var(--cyan);}
+  @media (max-width:480px){.brand-text{font-size:19px;}}
+  .navlinks{display:flex;gap:30px;align-items:center;}
+  .navlinks a{font-size:14px;color:var(--text-mute);font-weight:500;transition:color .2s;white-space:nowrap;}
+  .navlinks a:hover{color:var(--text);}
+  .navcta{
+    background:var(--cyan);color:#04141c;font-weight:700;font-size:13.5px;
+    padding:10px 18px;border-radius:100px;white-space:nowrap;
+    box-shadow:0 0 0 1px rgba(56,199,240,0.3);
+  }
+  .navcta:hover{background:#54d3f5;}
+  .burger{display:none;background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;}
+
+  @media (max-width:920px){
+    .navlinks{position:fixed;top:72px;left:0;right:0;background:var(--surface);flex-direction:column;
+      padding:22px 28px;gap:18px;border-bottom:1px solid var(--line);transform:translateY(-130%);
+      transition:transform .3s ease;align-items:flex-start;}
+    .navlinks.open{transform:translateY(0);}
+    .burger{display:block;}
+  }
+
+  /* HERO */
+  .hero{position:relative;padding:76px 0 60px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--cyan);
+    border:1px solid var(--cyan-dim);background:rgba(56,199,240,0.06);
+    padding:6px 12px;border-radius:100px;letter-spacing:0.03em;
+  }
+  .eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green);
+    box-shadow:0 0 0 3px rgba(73,214,140,0.18);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+  .hero h1{font-size:clamp(34px,5vw,58px);line-height:1.06;margin:22px 0 20px;max-width:820px;font-weight:600;}
+  .hero h1 span{color:var(--cyan);}
+  .hero p.lede{font-size:18px;color:var(--text-mute);max-width:600px;margin-bottom:32px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px;}
+  .btn-primary{
+    background:var(--amber);color:#241000;font-weight:700;padding:14px 24px;border-radius:10px;
+    font-size:14.5px;border:none;cursor:pointer;transition:transform .2s, background .2s;
+  }
+  .btn-primary:hover{background:#ffab63;transform:translateY(-1px);}
+  .btn-ghost{
+    border:1px solid var(--line);color:var(--text);padding:14px 24px;border-radius:10px;font-size:14.5px;
+    font-weight:600;transition:border-color .2s, background .2s;
+  }
+  .btn-ghost:hover{border-color:var(--cyan);background:rgba(56,199,240,0.06);}
+
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);
+    border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;margin-bottom:64px;}
+  .stat{background:var(--surface);padding:20px 22px;}
+  .stat .num{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:var(--cyan);}
+  .stat .lbl{font-size:12.5px;color:var(--text-mute);margin-top:4px;}
+  @media (max-width:760px){.stat-row{grid-template-columns:repeat(2,1fr);}}
+
+  /* PIPELINE DIAGRAM (signature element) */
+  .pipeline-wrap{
+    border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--surface),var(--bg));
+    padding:28px 20px 18px;position:relative;overflow:hidden;
+  }
+  .pipeline-cap{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--text-dim);
+    display:flex;justify-content:space-between;padding:0 6px 14px;text-transform:uppercase;letter-spacing:.06em;}
+  .pipeline-cap .live{color:var(--green);}
+  svg.pipeline{width:100%;height:auto;display:block;}
+  .node-label{fill:var(--text);font-family:'IBM Plex Mono',monospace;font-size:11px;}
+  .node-sub{fill:var(--text-dim);font-family:'Inter',sans-serif;font-size:9.5px;}
+  .flow-line{stroke:var(--line);stroke-width:2;fill:none;}
+  .flow-anim{stroke:var(--cyan);stroke-width:2;fill:none;stroke-dasharray:6 10;animation:dash 1.6s linear infinite;}
+  @keyframes dash{to{stroke-dashoffset:-32;}}
+  .bot-pulse{animation:botpulse 2.4s ease-in-out infinite;}
+  @keyframes botpulse{0%,100%{opacity:.55;}50%{opacity:1;}}
+
+  /* SECTION GENERAL */
+  section{padding:88px 0;border-top:1px solid var(--line-soft);}
+  section#hero-section{border-top:none;}
+  .sec-head{max-width:640px;margin-bottom:44px;}
+  .sec-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--amber);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;display:block;}
+  .sec-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:600;line-height:1.15;}
+  .sec-head p{color:var(--text-mute);font-size:16px;margin-top:14px;}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start;}
+  .about-grid p{color:var(--text-mute);font-size:16px;margin-bottom:16px;}
+  .capsule-list{display:flex;flex-direction:column;gap:14px;}
+  .capsule{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--surface);}
+  .capsule .k{font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--cyan);font-size:15px;margin-bottom:4px;}
+  .capsule .v{color:var(--text-mute);font-size:13.5px;}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr;}}
+
+  /* CARDS GRID */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  @media (max-width:900px){.grid3{grid-template-columns:1fr;}.grid2{grid-template-columns:1fr;}}
+
+  .card{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--surface);
+    transition:border-color .25s, transform .25s;}
+  .card:hover{border-color:var(--cyan-dim);transform:translateY(-3px);}
+  .card .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;}
+  .card h3{font-size:19px;margin:10px 0 12px;font-weight:600;}
+  .card ul{margin:0;padding-left:18px;color:var(--text-mute);font-size:14px;}
+  .card ul li{margin-bottom:7px;}
+  .card p{color:var(--text-mute);font-size:14px;}
+
+  .icon-badge{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    background:rgba(56,199,240,0.09);border:1px solid var(--cyan-dim);margin-bottom:14px;}
+  .icon-badge svg{width:19px;height:19px;stroke:var(--cyan);}
+  .icon-badge.amber{background:rgba(255,154,68,0.09);border-color:var(--amber-dim);}
+  .icon-badge.amber svg{stroke:var(--amber);}
+
+  /* PILLARS */
+  .pillar{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--surface);}
+  .pillar .num{font-family:'IBM Plex Mono',monospace;color:var(--text-dim);font-size:12px;margin-bottom:10px;}
+  .pillar h3{font-size:18px;margin-bottom:14px;}
+  .pillar-sub{margin-bottom:16px;}
+  .pillar-sub .label{font-size:12.5px;color:var(--amber);font-weight:600;margin-bottom:6px;}
+  .pillar-sub ul{margin:0;padding-left:16px;color:var(--text-mute);font-size:13.5px;}
+  .pillar-sub ul li{margin-bottom:4px;}
+
+  /* CREDENTIALS */
+  .cred-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media (max-width:940px){.cred-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:640px){.cred-grid{grid-template-columns:1fr;}}
+  .cred-card{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--surface);position:relative;}
+  .cred-card .flag{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;margin-bottom:4px;}
+  .cred-card .role{font-size:12.5px;color:var(--text-dim);margin-bottom:14px;}
+  .cred-card .stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+  .cred-card .stack span{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--cyan);
+    border:1px solid var(--cyan-dim);padding:3px 8px;border-radius:100px;}
+  .cred-card p{color:var(--text-mute);font-size:13.5px;margin-bottom:10px;}
+  .cred-card .fte{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--amber);}
+
+  /* AI FOCUS */
+  .ai-band{background:linear-gradient(180deg,var(--surface),var(--bg));}
+  .impact-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);
+    border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;margin-top:44px;}
+  .impact-strip .cell{background:var(--surface);padding:24px 20px;text-align:center;}
+  .impact-strip .cell .num{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:var(--amber);}
+  .impact-strip .cell .lbl{font-size:12.5px;color:var(--text-mute);margin-top:6px;}
+  @media (max-width:760px){.impact-strip{grid-template-columns:repeat(2,1fr);}}
+
+  .usecase-list{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px;}
+  @media (max-width:820px){.usecase-list{grid-template-columns:1fr;}}
+  .usecase{display:flex;gap:14px;border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--surface);}
+  .usecase .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-top:7px;flex:none;}
+  .usecase p{font-size:14px;color:var(--text-mute);}
+
+  /* PRODUCTS TABS */
+  .tabbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px;border-bottom:1px solid var(--line);padding-bottom:0;}
+  .tabbtn{
+    background:none;border:none;color:var(--text-mute);font-family:'Inter',sans-serif;font-weight:600;
+    font-size:14px;padding:12px 4px;cursor:pointer;position:relative;margin-right:22px;
+  }
+  .tabbtn::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent;transition:background .2s;}
+  .tabbtn.active{color:var(--text);}
+  .tabbtn.active::after{background:var(--cyan);}
+  .tabpanel{display:none;}
+  .tabpanel.active{display:block;animation:fadein .4s ease;}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .product-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+  @media (max-width:900px){.product-layout{grid-template-columns:1fr;}}
+  .product-block h4{font-size:13px;color:var(--amber);text-transform:uppercase;letter-spacing:.06em;
+    font-family:'IBM Plex Mono',monospace;margin-bottom:10px;}
+  .product-block{margin-bottom:26px;}
+  .product-block ul{margin:0;padding-left:18px;color:var(--text-mute);font-size:14.5px;}
+  .product-block ul li{margin-bottom:8px;}
+  .product-block p{color:var(--text-mute);font-size:14.5px;}
+  .metric-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);
+    border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;margin-top:8px;}
+  .metric-mini .m{background:var(--surface);padding:16px;text-align:center;}
+  .metric-mini .m .num{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--cyan);font-size:20px;}
+  .metric-mini .m .lbl{font-size:11px;color:var(--text-mute);margin-top:3px;}
+
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px;}
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line-soft);}
+  th{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;background:var(--surface-2);}
+  td{color:var(--text-mute);}
+  tr:last-child td{border-bottom:none;}
+  td.hl{color:var(--green);font-family:'IBM Plex Mono',monospace;}
+
+  /* OFFERINGS */
+  .offer-card .step{display:flex;gap:12px;margin-bottom:10px;align-items:flex-start;}
+  .offer-card .step .n{font-family:'IBM Plex Mono',monospace;color:var(--cyan);font-size:12px;flex:none;padding-top:1px;}
+  .offer-card .step p{font-size:13.5px;color:var(--text-mute);}
+
+  /* PARTNERS */
+  .partner-strip{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;}
+  .partner-chip{border:1px solid var(--line);border-radius:10px;padding:12px 20px;font-size:14px;
+    color:var(--text-mute);background:var(--surface);font-weight:500;}
+  .client-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;}
+  @media (max-width:760px){.client-grid{grid-template-columns:1fr 1fr;}}
+  .client-chip{border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;font-size:13px;color:var(--text-dim);background:var(--surface);}
+
+  /* CONTACT / FOOTER */
+  .contact-band{
+    border-radius:22px;border:1px solid var(--line);padding:56px 44px;
+    background:radial-gradient(circle at 20% 20%, rgba(56,199,240,0.09), transparent 55%),
+               radial-gradient(circle at 85% 80%, rgba(255,154,68,0.08), transparent 50%),
+               var(--surface);
+    display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;
+  }
+  .contact-band h2{font-size:clamp(24px,3vw,32px);max-width:480px;margin-bottom:10px;}
+  .contact-band p{color:var(--text-mute);font-size:15px;max-width:440px;}
+  .contact-actions{display:flex;gap:14px;flex-wrap:wrap;}
+
+  footer{padding:44px 0 60px;}
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:28px;padding-top:32px;border-top:1px solid var(--line-soft);}
+  .footer-grid .fcol{min-width:180px;}
+  .footer-grid h5{font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;font-family:'IBM Plex Mono',monospace;font-weight:500;}
+  .footer-grid a, .footer-grid p{display:block;color:var(--text-mute);font-size:13.5px;margin-bottom:8px;}
+  .footer-grid a:hover{color:var(--cyan);}
+  .foot-bottom{margin-top:36px;color:var(--text-dim);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap navbar">
+    <div class="brand">
+      <span class="brand-text">TAN TECH <span>SOLUTIONS</span></span>
+    </div>
+    <nav class="navlinks" id="navlinks">
+      <a href="#about">About</a>
+      <a href="#credentials">Telecom Credentials</a>
+      <a href="#ai-focus">AI &amp; Automation</a>
+      <a href="#products">Products</a>
+      <a href="#offerings">Offerings</a>
+      <a href="#partners">Partners</a>
+      <a href="#contact" class="navcta">Book a discovery session</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle menu">&#9776;</button>
+  </div>
+</header>
+
+<section id="hero-section" class="hero">
+  <div class="wrap">
+    <span class="eyebrow">PUNE, INDIA &nbsp;·&nbsp; TELECOM OSS/BSS &nbsp;·&nbsp; AGENTIC AI</span>
+    <h1>Intelligent automation for the orders,<br> incidents and inventory <span>telecom runs on.</span></h1>
+    <p class="lede">TAN TECH Solutions builds Agentic AI and cloud-native bots that sit inside Tier‑1 telecom OSS/BSS stacks — clearing order fallouts, aligning data across systems, and cutting Op‑Ex without waiting on a platform rebuild.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Schedule a discovery session</a>
+      <a href="#products" class="btn-ghost">See Order-Bot &amp; the product suite</a>
+    </div>
+
+    <div class="stat-row reveal">
+      <div class="stat"><div class="num">40%</div><div class="lbl">Op-Ex reduction from automation</div></div>
+      <div class="stat"><div class="num">80%</div><div class="lbl">Lead-time compression</div></div>
+      <div class="stat"><div class="num">20M+</div><div class="lbl">Customers migrated, UK telco</div></div>
+      <div class="stat"><div class="num">17+ yrs</div><div class="lbl">Delivering for Tier-1 clients</div></div>
+    </div>
+
+    <div class="pipeline-wrap reveal">
+      <div class="pipeline-cap"><span>ORDER-BOT &mdash; LIVE FALLOUT TRIAGE</span><span class="live">&#9679; 3&ndash;4% daily fallout rate, self-healed</span></div>
+      <svg class="pipeline" viewBox="0 0 1000 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- baseline -->
+        <path class="flow-line" d="M60,80 H940" />
+        <path class="flow-anim" d="M60,80 H940" />
+        <!-- nodes -->
+        <g>
+          <rect x="30" y="58" width="120" height="44" rx="8" fill="#141F38" stroke="#22304F"/>
+          <text x="90" y="76" text-anchor="middle" class="node-label">Siebel CRM</text>
+          <text x="90" y="90" text-anchor="middle" class="node-sub">Order capture</text>
+        </g>
+        <g>
+          <rect x="230" y="58" width="140" height="44" rx="8" fill="#141F38" stroke="#22304F"/>
+          <text x="300" y="76" text-anchor="middle" class="node-label">Order Mgmt</text>
+          <text x="300" y="90" text-anchor="middle" class="node-sub">OSM / ASAP</text>
+        </g>
+        <g>
+          <rect x="450" y="58" width="120" height="44" rx="8" fill="#141F38" stroke="#22304F"/>
+          <text x="510" y="76" text-anchor="middle" class="node-label">Billing</text>
+          <text x="510" y="90" text-anchor="middle" class="node-sub">BRM SOPs</text>
+        </g>
+        <g>
+          <rect x="650" y="58" width="120" height="44" rx="8" fill="#141F38" stroke="#22304F"/>
+          <text x="710" y="76" text-anchor="middle" class="node-label">Inventory</text>
+          <text x="710" y="90" text-anchor="middle" class="node-sub">UIM</text>
+        </g>
+        <g>
+          <rect x="850" y="58" width="120" height="44" rx="8" fill="#141F38" stroke="#22304F"/>
+          <text x="910" y="76" text-anchor="middle" class="node-label">Activation</text>
+          <text x="910" y="90" text-anchor="middle" class="node-sub">NE1 · NE2 · NE3</text>
+        </g>
+        <!-- bot intercept -->
+        <line x1="510" y1="102" x2="510" y2="150" stroke="#22304F" stroke-width="2"/>
+        <g class="bot-pulse">
+          <rect x="430" y="150" width="160" height="46" rx="23" fill="#1A2540" stroke="#FF9A44"/>
+          <text x="510" y="170" text-anchor="middle" class="node-label" fill="#FF9A44">ORDER-BOT</text>
+          <text x="510" y="184" text-anchor="middle" class="node-sub">Fallout detected &middot; auto-cleared</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">About TAN TECH Solutions</span>
+      <h2>Automation expertise built at the coalface of telecom operations.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>TAN TECH Solutions helps organizations unlock the full potential of automation — reducing operational expenditure, accelerating delivery, and driving measurable business outcomes. Our team brings cross-industry, cross-geography expertise, backed by an in-house innovation center dedicated to building proprietary solutions and accelerators.</p>
+        <p>We have collaborated with specialist partners to design, develop and customize existing products, or build new applications, exactly to customer requirements — spanning Telecom, Manufacturing and Banking.</p>
+      </div>
+      <div class="capsule-list reveal">
+        <div class="capsule"><div class="k">3+ Industry Verticals</div><div class="v">Telecom · Manufacturing · Banking</div></div>
+        <div class="capsule"><div class="k">Flexible Engagement</div><div class="v">Co-Sourcing, Managed Services &amp; Outcome-Based Models</div></div>
+        <div class="capsule"><div class="k">In-House Innovation Center</div><div class="v">Dedicated center for solutions, accelerators &amp; IP development</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="engagement">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Engagement Models</span>
+      <h2>Built around your risk appetite and control requirements.</h2>
+      <p>Three flexible frameworks, each aligned to how much ownership you want to keep in-house.</p>
+    </div>
+    <div class="grid3 reveal">
+      <div class="card">
+        <span class="tag">Model 01</span>
+        <h3>Managed Services</h3>
+        <ul>
+          <li>SLA-based performance measurement</li>
+          <li>Matured IT processes and tool-set</li>
+          <li>3-tiered governance model</li>
+          <li>Committed year-on-year efficiencies</li>
+          <li>Fixed-price or outcome-based pricing</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Model 02</span>
+        <h3>Co-Sourcing</h3>
+        <ul>
+          <li>Joint management and delivery processes</li>
+          <li>Joint team with defined responsibilities</li>
+          <li>Customer owns key business areas; we own the rest</li>
+          <li>Pricing based on fixed capacity</li>
+          <li>Core-Flex model for easy ramp-up or ramp-down</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Model 03</span>
+        <h3>Augmentation</h3>
+        <ul>
+          <li>Customer retains full control</li>
+          <li>We follow your processes and tools</li>
+          <li>Quality resources on demand</li>
+          <li>Ramp-up or down based on your forecast</li>
+          <li>Priced per hour, day, or month</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="transformation">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Digital Transformation</span>
+      <h2>Every initiative is structured for measurable impact.</h2>
+      <p>We organize transformation programs across three interconnected pillars — customer value, revenue and operational efficiency.</p>
+    </div>
+    <div class="grid3 reveal">
+      <div class="pillar">
+        <div class="num">PILLAR — CUSTOMER EXPERIENCE</div>
+        <h3>Customer Insights &amp; Centricity</h3>
+        <div class="pillar-sub">
+          <div class="label">Customer Insights</div>
+          <ul><li>Analytics-based segmentation</li><li>Socially-informed knowledge</li></ul>
+        </div>
+        <div class="pillar-sub">
+          <div class="label">Customer Centricity</div>
+          <ul><li>Omni-channel experience</li><li>Cross-channel coherence</li><li>Personalization</li></ul>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="num">PILLAR — BUSINESS MODEL</div>
+        <h3>Revenue Generation</h3>
+        <div class="pillar-sub">
+          <ul><li>Digitally-enhanced selling</li><li>Predictive marketing</li><li>Streamlined customer processes</li></ul>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="num">PILLAR — OPERATIONAL PROCESS</div>
+        <h3>Process &amp; Workforce</h3>
+        <div class="pillar-sub">
+          <div class="label">Process Digitization</div>
+          <ul><li>Performance improvement</li><li>Operational transparency</li><li>Data-driven decision-making</li></ul>
+        </div>
+        <div class="pillar-sub">
+          <div class="label">Worker Productivity</div>
+          <ul><li>Work anywhere, anytime</li><li>Mobile field enablement</li><li>Community knowledge sharing</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Telecom Credentials</span>
+      <h2>Proven delivery across Tier-1 operators, IDC specialist snapshot.</h2>
+      <p>OSS transformation, network inventory and order orchestration — delivered across Europe and Brazil.</p>
+    </div>
+    <div class="cred-grid reveal">
+      <div class="cred-card">
+        <div class="flag">Austria — Leading Telco</div>
+        <div class="role">Cramer-based provisioning</div>
+        <div class="stack"><span>Amdocs Cramer</span><span>Task Engine</span><span>Sync Engine</span><span>API</span></div>
+        <p>Solution built around the Cramer network inventory tool and service catalogues to reduce provisioning time. Time-to-market cut from months to weeks.</p>
+        <div class="fte">10+ FTE — Design, Dev &amp; Testing</div>
+      </div>
+      <div class="cred-card">
+        <div class="flag">United Kingdom — Leading Telco</div>
+        <div class="role">Legacy-to-RoDOD migration</div>
+        <div class="stack"><span>OSM</span><span>ASAP</span><span>Java</span><span>Oracle Workflow</span></div>
+        <p>Transformed legacy wireline/wireless stack to the RoDOD framework, improving E2E order cycle time. 20 million consumer and enterprise customers migrated to the new stack.</p>
+        <div class="fte">60+ FTE — OSS Triage &amp; Operations</div>
+      </div>
+      <div class="cred-card">
+        <div class="flag">Germany — Engagement I</div>
+        <div class="role">Cramer implementation</div>
+        <div class="stack"><span>RoDOD</span><span>OSB</span><span>Java</span></div>
+        <p>Implemented the Cramer framework to cut time-to-market from months to weeks, eliminating data redundancy across systems and improving code quality.</p>
+        <div class="fte">60+ FTE — Design, Dev &amp; Testing</div>
+      </div>
+      <div class="cred-card">
+        <div class="flag">Germany — Engagement II</div>
+        <div class="role">OSM implementation</div>
+        <div class="stack"><span>OSM</span><span>OSB</span><span>Java</span><span>PL/SQL</span></div>
+        <p>Transformed the legacy stack to OSM to improve order orchestration, reduce order fallout and improve provisioning time.</p>
+        <div class="fte">40+ FTE — Design, Dev &amp; Support</div>
+      </div>
+      <div class="cred-card">
+        <div class="flag">Brazil — Leading Telco</div>
+        <div class="role">VoIP via Amdocs Cramer</div>
+        <div class="stack"><span>Amdocs Cramer</span><span>Webservices</span><span>Java/J2EE</span><span>PL/SQL</span></div>
+        <p>Implemented VoIP services; supported IVR node creation, staging and execution, customizing Regia Operatori to reduce Op-Ex cost.</p>
+        <div class="fte">15 resources — Development &amp; Testing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ai-focus" class="ai-band">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">AI &amp; Automation Focus</span>
+      <h2>Automation infused with cognitive intelligence and predictive analytics.</h2>
+      <p>Established AI-led service transformation across Managed Services, BI and Enterprise Operations — every bot is cloud-native and built to act, not just alert.</p>
+    </div>
+    <div class="grid2 reveal">
+      <div class="card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h4l2-7 4 14 2-7h4"/></svg></div>
+        <h3>SOP Automation</h3>
+        <p>Standard operating processes automated end-to-end, so known-issue fallouts clear without a human touch.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v6M12 16v6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6M4.9 19.1l4.2-4.2M14.9 9.1l4.2-4.2"/></svg></div>
+        <h3>Failure &amp; Data Bots</h3>
+        <p>Self-healing bots for incident handling and cross-stack data alignment, working the same 24×7 rota your triage team does.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge amber"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 20l9-16H3l9 16z"/></svg></div>
+        <h3>Reporting Bots + Mobile</h3>
+        <p>Day-to-day reporting delivered straight to a mobile app — no more ad hoc, spreadsheet-driven reconciliation.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge amber"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.9 7.3L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+        <h3>Agentic AI / Conversational Bot</h3>
+        <p>Handles user queries and service-request transactions directly, with speech recognition and NLP built in.</p>
+      </div>
+    </div>
+
+    <div class="impact-strip reveal">
+      <div class="cell"><div class="num">40%</div><div class="lbl">Support ticket volume reduction</div></div>
+      <div class="cell"><div class="num">50%</div><div class="lbl">Faster incident resolution</div></div>
+      <div class="cell"><div class="num">$20M+</div><div class="lbl">AI, Cloud &amp; Digital Transformation portfolio supported</div></div>
+      <div class="cell"><div class="num">100+</div><div class="lbl">Consulting &amp; delivery professionals led globally</div></div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:56px;">
+      <span class="sec-eyebrow">Applied AI Use Cases</span>
+      <h2 style="font-size:26px;">Where the AI practice has already shipped.</h2>
+    </div>
+    <div class="usecase-list reveal">
+      <div class="usecase"><span class="dot"></span><p>Agentic AI capability that automates ServiceNow ticket creation using contextual order intelligence — reducing manual intervention and accelerating support response by 20%.</p></div>
+      <div class="usecase"><span class="dot"></span><p>Reusable RAG accelerators for financial reporting validation, integrating Agentic AI with SAP BW and Qlik Sense to improve data quality and reporting governance.</p></div>
+      <div class="usecase"><span class="dot"></span><p>AI-powered Service Request Automation for identity and access management, cutting manual support effort.</p></div>
+      <div class="usecase"><span class="dot"></span><p>AI-powered Knowledge Management using ServiceNow knowledge intelligence (RAG) and semantic search to reduce repetitive incidents.</p></div>
+      <div class="usecase"><span class="dot"></span><p>Reusable AI implementation frameworks for Service Management, Enterprise Applications and Analytics across customer programs.</p></div>
+      <div class="usecase"><span class="dot"></span><p>Reusable AI accelerators and reference architectures purpose-built for telecom and enterprise customers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Product Suite</span>
+      <h2>Purpose-built bots for the problems telecom operations feel every day.</h2>
+    </div>
+
+    <div class="tabbar" id="tabbar">
+      <button class="tabbtn active" data-tab="orderbot">Order-Bot</button>
+      <button class="tabbtn" data-tab="reporting">Reporting Mobile App</button>
+      <button class="tabbtn" data-tab="agentic">Agentic AI / Chat-Bot</button>
+      <button class="tabbtn" data-tab="soa">SOA Governance Tool</button>
+      <button class="tabbtn" data-tab="taskmgr">Task &amp; Reporting Manager</button>
+      <button class="tabbtn" data-tab="crm">CRM for MSME</button>
+    </div>
+
+    <!-- ORDER BOT -->
+    <div class="tabpanel active" id="tab-orderbot">
+      <div class="product-layout">
+        <div>
+          <div class="product-block">
+            <h4>Problem</h4>
+            <p>Major telecom service providers spend a minimum of $5M a year handling Op-Ex, with 3–4% of orders and transactions stuck or falling out daily — from data misalignment, technical issues, product issues or stack performance. Roughly half are known issues with standard SOPs to clear, yet triage teams working 24×7 still burn out on the repetitive task.</p>
+          </div>
+          <div class="product-block">
+            <h4>Why Order-Bot</h4>
+            <ul>
+              <li>Handles production order and transaction fallouts</li>
+              <li>Runs pre-emptive audits ahead of demand spikes (e.g. a new device launch)</li>
+              <li>Triages and executes 3–4% daily fallout volume — 4,000–5,000 orders</li>
+              <li>Provides surge support during exigency</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="product-block">
+            <h4>How it works</h4>
+            <ul>
+              <li><strong>Predictive Analytics:</strong> pre-emptive audits ahead of foreseen surges, like a new phone launch</li>
+              <li><strong>Artificial Intelligence:</strong> executes fallout-specific actions beyond standard SOPs, including on external stack failures</li>
+              <li>Checks network status to decide the next action when Siebel and network data disagree</li>
+              <li>Feeds provisioning and BRM scripts directly to complete activations</li>
+              <li>Notifies stakeholders automatically when clarification is needed</li>
+            </ul>
+          </div>
+          <div class="product-block">
+            <h4>Operational Benefits <span style="color:var(--text-dim);font-weight:400;">(per 3,000+ orders/day)</span></h4>
+            <div class="metric-mini">
+              <div class="m"><div class="num">30%</div><div class="lbl">Effort savings, client</div></div>
+              <div class="m"><div class="num">90%</div><div class="lbl">Grievance call reduction</div></div>
+              <div class="m"><div class="num">$1M/yr</div><div class="lbl">Savings to vendor</div></div>
+              <div class="m"><div class="num">600</div><div class="lbl">Man-hours saved</div></div>
+              <div class="m"><div class="num">50K+</div><div class="lbl">Reduction in lead time</div></div>
+              <div class="m"><div class="num">24×7</div><div class="lbl">Cloud-native operation</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPORTING APP -->
+    <div class="tabpanel" id="tab-reporting">
+      <div class="product-layout">
+        <div>
+          <div class="product-block">
+            <h4>Key challenges it solves</h4>
+            <ul>
+              <li>Most telcos can't estimate actual customers or service types impacted by failed orders</li>
+              <li>During an incident, multiple teams pulling reports independently adds load and inconsistency</li>
+              <li>Traditional ad hoc reporting can't keep up with growing service complexity</li>
+              <li>Fetching a report the old way needs a skilled technical resource</li>
+              <li>Orders with shipping components are especially complex to report on</li>
+            </ul>
+          </div>
+          <div class="product-block">
+            <h4>Benefits</h4>
+            <ul>
+              <li>One consolidated report for every team</li>
+              <li>Real impact volume visible during an incident, on the stack</li>
+              <li>Considerable reduction in additional load on the system</li>
+              <li>Real-time reporting on a mobile app</li>
+              <li>Helps meet Ofcom regulatory reporting requirements</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="product-block">
+            <h4>Sample live view — Mobile &amp; Fixed Line</h4>
+            <div class="table-wrap">
+              <table>
+                <tr><th>Type</th><th>Valid</th><th>Failed</th><th>1 Day+</th><th>3 Day+</th><th>SR %</th></tr>
+                <tr><td>Postpaid</td><td>28,655</td><td>2,248</td><td>1,748</td><td>300</td><td class="hl">94%</td></tr>
+                <tr><td>Prepaid</td><td>12,465</td><td>1,345</td><td>1,000</td><td>250</td><td class="hl">90%</td></tr>
+                <tr><td>Fixed Line &amp; Broadband</td><td>28,655</td><td>2,248</td><td>1,700</td><td>548</td><td class="hl">94%</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="product-block">
+            <h4>Priority breakdown tracked</h4>
+            <ul>
+              <li>Activations, SIM swaps &amp; bar removals</li>
+              <li>Port-in / port-out orders</li>
+              <li>Router shipping awaited</li>
+              <li>Incident-level customer impact, e.g. VoLTE calls or stuck activations</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AGENTIC AI / CHATBOT -->
+    <div class="tabpanel" id="tab-agentic">
+      <div class="product-layout">
+        <div>
+          <div class="product-block">
+            <h4>Overview</h4>
+            <p>A fully-managed virtual assistant offering self-service that cuts down phone, email and in-person agent interaction — while giving reliable, cost-effective, responsive service across L1 support, FAQs and order booking. It integrates seamlessly with your existing customer support IT, including the customer care portal.</p>
+          </div>
+          <div class="product-block">
+            <h4>Features</h4>
+            <ul>
+              <li>Speech recognition, AI and natural language processing</li>
+              <li>Adaptable across enterprise use cases — from IT application support (replacing the L1 desk) to self-service booking</li>
+              <li>Knowledgebase (ontology) built from historical data, easily extended</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="product-block">
+            <h4>What it handles end to end</h4>
+            <ul>
+              <li>Reports and updates incidents, with progress lookups on demand</li>
+              <li>Validates users via OTP and resets LDAP passwords</li>
+              <li>Searches incident history, knowledge base and FAQs by text or voice</li>
+              <li>Integrates with ticketing tools such as ServiceNow and Remedy</li>
+            </ul>
+          </div>
+          <div class="product-block">
+            <h4>Conversation flow</h4>
+            <p style="color:var(--text-mute);font-size:14.5px;">User ↔ Chat Bot ↔ Customer Service Team — every exchange runs as text or voice, with the bot handling first-line resolution and escalating only what genuinely needs a human.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOA GOVERNANCE -->
+    <div class="tabpanel" id="tab-soa">
+      <div class="product-layout">
+        <div>
+          <div class="product-block">
+            <h4>What it is</h4>
+            <p>The Enterprise Service Catalog is a content management system that lets software architects, designers, project managers and executives view and manage everything related to SOA governance — a standalone product with its own relational data model, a clean UI, and REST-based services connecting database and interface.</p>
+          </div>
+          <div class="product-block">
+            <h4>Core capabilities</h4>
+            <ul>
+              <li>Asset management, service details, release &amp; artifact management</li>
+              <li>Detailed audit trail of services and operations</li>
+              <li>Role-based access control, integrated with Active Directory</li>
+              <li>Fast UI search; export reports in Excel and PDF</li>
+              <li>Track service release cycles, versioning and lifecycle state</li>
+              <li>View performance metrics, consumers and providers of every service</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="product-block">
+            <h4>Why it pays off</h4>
+            <ul>
+              <li>Faster time-to-market on SOA governance</li>
+              <li>Low cost, scalable — runs on any open-source Java EE platform</li>
+              <li>Quick summary view for technical directors and C-level executives</li>
+              <li>Architects and designers can view, upload and download artifacts directly</li>
+              <li>Keeps project managers on top of the full SOA SDLC</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK & REPORTING MANAGER -->
+    <div class="tabpanel" id="tab-taskmgr">
+      <div class="product-layout">
+        <div>
+          <div class="product-block">
+            <h4>Problem</h4>
+            <p>MSME management teams typically spend 5–6 man-hours assigning tasks and chasing updates — and still don't have a clear picture of true project status, product issues, labour performance or technical challenges, all of which risk missed customer dates and rising Op-Ex.</p>
+          </div>
+          <div class="product-block">
+            <h4>Designed to handle</h4>
+            <ul>
+              <li>Track, assign and manage every task across the entire team</li>
+              <li>Customize project flow and tasks per assignment, in a web app</li>
+              <li>Full reporting and required features available as a mobile app</li>
+              <li>Pre-emptive checks and tasks handled proactively</li>
+              <li>Cloud-based — zero infrastructure investment</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="product-block">
+            <h4>Benefits</h4>
+            <ul>
+              <li>Organization-wide report available on mobile, every morning</li>
+              <li>Team, client and vendor all see the same task status and expected completion date</li>
+              <li>Project delays reduced by 50%</li>
+              <li>All documents available at a single click — no more chasing them down</li>
+              <li>Uploads and reviews completed online, on each party's own schedule</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CRM -->
+    <div class="tabpanel" id="tab-crm">
+      <div class="product-layout">
+        <div>
+          <div class="product-block">
+            <h4>Problem</h4>
+            <p>The same 5–6 man-hour daily overhead shows up in sales and service: management and clients lack visibility into sales, stock and service-request status, and delays compound from product, labour or technical issues.</p>
+          </div>
+          <div class="product-block">
+            <h4>Workflow it manages</h4>
+            <p>Enquiry / Pre-Sales → Customer Confirmation → Dispatch, with role-based access mapped to each team, and the flow customizable to your process.</p>
+          </div>
+        </div>
+        <div>
+          <div class="product-block">
+            <h4>Reporting built in</h4>
+            <ul>
+              <li>Enquiry / Prospects Report — follow-up categorization for sales</li>
+              <li>Sales Report — for management, sales and accounts</li>
+              <li>Customer List — with service-request and call-log capability</li>
+            </ul>
+          </div>
+          <div class="product-block">
+            <h4>Benefits</h4>
+            <ul>
+              <li>Cloud-based, zero infrastructure investment</li>
+              <li>Dashboard view across enquiries, sales, reports and service requests</li>
+              <li>Clients can raise a service request directly against a product</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="offerings">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Offerings</span>
+      <h2>Consulting through to run-and-maintain, in one engagement.</h2>
+    </div>
+    <div class="grid3 reveal">
+      <div class="card offer-card">
+        <span class="tag">Offering 01</span>
+        <h3>Consulting</h3>
+        <div class="step"><span class="n">01</span><p>SMEs consult with clients directly on pain points</p></div>
+        <div class="step"><span class="n">02</span><p>Evaluate the as-is architecture and SOPs</p></div>
+        <div class="step"><span class="n">03</span><p>Prepare automation test cases</p></div>
+        <div class="step"><span class="n">→</span><p style="color:var(--text)">Reduces Op-Ex up to 40% with bots, and helps define new SLAs.</p></div>
+      </div>
+      <div class="card offer-card">
+        <span class="tag">Offering 02</span>
+        <h3>Development &amp; Implementation</h3>
+        <div class="step"><span class="n">01</span><p>Custom development of bots</p></div>
+        <div class="step"><span class="n">02</span><p>Enterprise application integration</p></div>
+        <div class="step"><span class="n">→</span><p style="color:var(--text)">Streamlines processes and keeps data aligned across the stack, cutting failures.</p></div>
+      </div>
+      <div class="card offer-card">
+        <span class="tag">Offering 03</span>
+        <h3>Reporting, Maintenance &amp; Data</h3>
+        <div class="step"><span class="n">01</span><p>Track and report daily/weekly savings</p></div>
+        <div class="step"><span class="n">02</span><p>Maintenance or cleansing of bots, support</p></div>
+        <div class="step"><span class="n">03</span><p>Data quality control and data patching</p></div>
+        <div class="step"><span class="n">→</span><p style="color:var(--text)">Keeps lead-time gains from decaying once bots are live.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="partners">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Partners &amp; Clients</span>
+      <h2>Delivered through strategic collaboration.</h2>
+      <p>TAN TECH Solutions works alongside specialist partners to extend product depth, and has delivered for clients across IT, insurance, education, manufacturing and solar energy.</p>
+    </div>
+    <div class="partner-strip reveal">
+      <div class="partner-chip">Nell Infotech</div>
+      <div class="partner-chip">Optivalue Tek</div>
+      <div class="partner-chip">Kvaluent</div>
+      <div class="partner-chip">Connecticus</div>
+    </div>
+    <div class="client-grid reveal">
+      <div class="client-chip">ACI Worldwide, USA</div>
+      <div class="client-chip">AppIT Software, USA</div>
+      <div class="client-chip">Sears Holdings India</div>
+      <div class="client-chip">CIIF Lubricants, India</div>
+      <div class="client-chip">The Institute of Insurance Sales Training</div>
+      <div class="client-chip">Pad Dr. D. Y. Patil College of Architecture, Pune</div>
+      <div class="client-chip">Aspire Media Networks</div>
+      <div class="client-chip">Sunrise Sales Corporation</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-band reveal">
+      <div>
+        <h2>Let's scope your automation roadmap.</h2>
+        <p>Tell us where orders, incidents or reporting are costing you the most, and we'll bring a discovery session tailored to your stack.</p>
+      </div>
+      <div class="contact-actions">
+        <a href="mailto:hello@tantechsolutions.co.in" class="btn-primary">Email hello@tantechsolutions.co.in</a>
+        <a href="#" class="btn-ghost">www.tantechsolutions.co.in</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="fcol">
+        <div class="brand-text" style="font-size:19px;margin-bottom:12px;">TAN TECH <span>SOLUTIONS</span></div>
+        <p>Pune, Maharashtra, India</p>
+        <p>Telecom OSS/BSS · Agentic AI · Intelligent Automation</p>
+      </div>
+      <div class="fcol">
+        <h5>Company</h5>
+        <a href="#about">About</a>
+        <a href="#engagement">Engagement Models</a>
+        <a href="#credentials">Telecom Credentials</a>
+        <a href="#partners">Partners &amp; Clients</a>
+      </div>
+      <div class="fcol">
+        <h5>Products</h5>
+        <a href="#products">Order-Bot</a>
+        <a href="#products">Reporting Mobile App</a>
+        <a href="#products">Agentic AI / Chat-Bot</a>
+        <a href="#products">SOA Governance Tool</a>
+      </div>
+      <div class="fcol">
+        <h5>Get in touch</h5>
+        <a href="mailto:hello@tantechsolutions.co.in">hello@tantechsolutions.co.in</a>
+        <a href="#">www.tantechsolutions.co.in</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 TAN TECH Solutions. All rights reserved.</span>
+      <span>Strategic collaboration with Nell Infotech, Optivalue Tek &amp; Kvaluent.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav
+  const burger = document.getElementById('burger');
+  const navlinks = document.getElementById('navlinks');
+  burger.addEventListener('click', () => navlinks.classList.toggle('open'));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // product tabs
+  const tabbar = document.getElementById('tabbar');
+  tabbar.addEventListener('click', (e) => {
+    const btn = e.target.closest('.tabbtn');
+    if(!btn) return;
+    tabbar.querySelectorAll('.tabbtn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tabpanel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+</script>
+</body>
+</html>
